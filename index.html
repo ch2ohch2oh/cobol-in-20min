@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COBOL in 20 Minutes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            page: '#f6f6f4',
+            ink: '#1f2933',
+            muted: '#5f6b76',
+            rule: '#d8d8d2',
+            codebg: '#f0f0ec'
+          },
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-page text-ink antialiased">
+  <main class="mx-auto max-w-5xl px-5 py-8 sm:px-8">
+    <header class="border-b border-rule pb-6">
+      <p class="text-sm font-semibold uppercase tracking-wide text-muted">Technical Quick Course</p>
+      <h1 class="mt-2 text-4xl font-semibold tracking-normal sm:text-5xl">COBOL in 20 Minutes</h1>
+      <p class="mt-4 max-w-3xl leading-7 text-muted">
+        A concise introduction to COBOL for programmers who want to understand
+        what it is, how a program is structured, how to read a small example,
+        and how to run COBOL locally on macOS.
+      </p>
+    </header>
+
+    <section class="border-b border-rule py-6">
+      <h2 class="text-2xl font-semibold">1. History and Current Status of COBOL</h2>
+      <p class="mt-3 leading-7 text-muted">
+        COBOL, short for Common Business-Oriented Language, was created in 1959
+        for business data processing by the CODASYL committee. Grace Hopper did
+        not single-handedly invent COBOL, but her earlier FLOW-MATIC language
+        strongly influenced COBOL's English-like syntax and business-data focus.
+        Its design priorities were readability, explicit record layouts, decimal
+        arithmetic, batch processing, and file handling.
+      </p>
+      <p class="mt-3 leading-7 text-muted">
+        COBOL remains important because a large amount of long-lived business
+        software was written for banks, insurers, governments, airlines, payroll
+        systems, and mainframe environments. New COBOL projects are less common
+        than maintenance, modernization, integration, and migration work.
+      </p>
+    </section>
+
+    <section class="border-b border-rule py-6">
+      <h2 class="text-2xl font-semibold">2. What Makes COBOL Special</h2>
+      <p class="mt-3 leading-7 text-muted">
+        COBOL is unusual because it was built around business data, not abstract
+        computation. Its code tends to make records, money, files, and business
+        rules explicit.
+      </p>
+      <ul class="mt-3 grid gap-2 pl-5 leading-7 text-muted [list-style:disc]">
+        <li><strong class="text-ink">Record-first thinking:</strong> customer, account, payroll, and claim records are central.</li>
+        <li><strong class="text-ink">Precise decimal arithmetic:</strong> COBOL was designed for money and business calculations.</li>
+        <li><strong class="text-ink">English-like syntax:</strong> statements such as <code>SUBTRACT 125.00 FROM BALANCE</code> read like business instructions.</li>
+        <li><strong class="text-ink">Data layout as schema:</strong> <code>DATA DIVISION</code> describes exact field sizes and numeric formats.</li>
+        <li><strong class="text-ink">Batch and file processing:</strong> COBOL is strong at reading records, processing them, and writing reports.</li>
+      </ul>
+    </section>
+
+    <section class="border-b border-rule py-6">
+      <h2 class="text-2xl font-semibold">3. Basic Structure of a COBOL Program</h2>
+      <p class="mt-3 leading-7 text-muted">
+        COBOL programs are organized into divisions. The most important places
+        to read first are <code>DATA DIVISION</code>, where storage is declared,
+        and <code>PROCEDURE DIVISION</code>, where execution happens.
+      </p>
+      <table class="mt-4 w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-rule">
+            <th class="py-2 pr-4 font-semibold">Division</th>
+            <th class="py-2 font-semibold">Purpose</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-rule">
+          <tr><td class="py-2 pr-4 font-mono">IDENTIFICATION DIVISION</td><td class="py-2 text-muted">Names the program and provides metadata.</td></tr>
+          <tr><td class="py-2 pr-4 font-mono">ENVIRONMENT DIVISION</td><td class="py-2 text-muted">Describes files and runtime environment.</td></tr>
+          <tr><td class="py-2 pr-4 font-mono">DATA DIVISION</td><td class="py-2 text-muted">Declares variables, records, tables, and file records.</td></tr>
+          <tr><td class="py-2 pr-4 font-mono">PROCEDURE DIVISION</td><td class="py-2 text-muted">Contains executable statements.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="mt-5 grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 class="font-semibold">Data Declaration</h3>
+          <pre class="mt-3 overflow-x-auto border border-rule bg-codebg p-4 font-mono text-sm leading-6"><code>01 CUSTOMER.
+   05 CUSTOMER-NAME PIC X(25).
+   05 CUSTOMER-AGE  PIC 9(3).
+01 BALANCE          PIC S9(6)V99.</code></pre>
+        </div>
+        <div>
+          <h3 class="font-semibold">Core Statements</h3>
+          <table class="mt-3 w-full border-collapse text-left text-sm">
+            <tbody class="divide-y divide-rule border-y border-rule">
+              <tr><td class="py-2 pr-4 font-mono">MOVE</td><td class="py-2 text-muted">Assign a value.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">DISPLAY</td><td class="py-2 text-muted">Print output.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">COMPUTE</td><td class="py-2 text-muted">Calculate an expression.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">IF</td><td class="py-2 text-muted">Branch conditionally.</td></tr>
+              <tr><td class="py-2 pr-4 font-mono">PERFORM</td><td class="py-2 text-muted">Loop or run a paragraph.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-rule py-6">
+      <h2 class="text-2xl font-semibold">4. Walk Through an Example COBOL Program</h2>
+      <p class="mt-3 leading-7 text-muted">
+        This program stores a customer record, adjusts a balance, checks whether
+        the account is overdrawn, stores three sales values in a table, and
+        displays those values.
+      </p>
+
+      <pre class="mt-4 overflow-x-auto border border-rule bg-codebg p-4 font-mono text-sm leading-6"><code>IDENTIFICATION DIVISION.
+PROGRAM-ID. QUICKCOURSE.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 CUSTOMER.
+   05 CUSTOMER-NAME   PIC X(25) VALUE "Ada Lovelace".
+   05 CUSTOMER-STATUS PIC X VALUE "A".
+      88 ACTIVE-CUSTOMER VALUE "A".
+01 BALANCE            PIC S9(6)V99 VALUE 100.00.
+01 IDX                PIC 9 VALUE 1.
+01 MONTHLY-SALES.
+   05 SALE-AMOUNT     PIC 9(5)V99 OCCURS 3 TIMES.
+
+PROCEDURE DIVISION.
+    SUBTRACT 125.00 FROM BALANCE
+
+    IF ACTIVE-CUSTOMER
+        DISPLAY "Customer: " CUSTOMER-NAME
+    END-IF
+
+    IF BALANCE &lt; 0
+        DISPLAY "Overdrawn"
+    ELSE
+        DISPLAY "OK"
+    END-IF
+
+    MOVE 120.50 TO SALE-AMOUNT(1)
+    MOVE 300.00 TO SALE-AMOUNT(2)
+    MOVE 75.25 TO SALE-AMOUNT(3)
+
+    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX &gt; 3
+        DISPLAY SALE-AMOUNT(IDX)
+    END-PERFORM
+
+    STOP RUN.</code></pre>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div>
+          <h3 class="font-semibold">Data Section</h3>
+          <ul class="mt-2 grid gap-2 pl-5 leading-7 text-muted [list-style:disc]">
+            <li><code>01 CUSTOMER</code> starts a grouped record.</li>
+            <li><code>05</code> fields belong to the customer record.</li>
+            <li><code>PIC X(25)</code> stores 25 text characters.</li>
+            <li><code>PIC S9(6)V99</code> stores a signed decimal amount.</li>
+            <li><code>88 ACTIVE-CUSTOMER</code> is true when status is <code>"A"</code>.</li>
+            <li><code>OCCURS 3 TIMES</code> creates a three-item table.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold">Procedure Section</h3>
+          <ul class="mt-2 grid gap-2 pl-5 leading-7 text-muted [list-style:disc]">
+            <li><code>SUBTRACT</code> changes the balance.</li>
+            <li>The first <code>IF</code> checks the customer status condition.</li>
+            <li>The second <code>IF</code> checks whether the balance is negative.</li>
+            <li><code>MOVE</code> stores values into table positions.</li>
+            <li><code>PERFORM VARYING</code> loops through the table using <code>IDX</code>.</li>
+            <li><code>STOP RUN</code> ends the program.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-6">
+      <h2 class="text-2xl font-semibold">5. How to Run the Program on macOS</h2>
+      <p class="mt-3 leading-7 text-muted">
+        The easiest local compiler setup is GnuCOBOL through Homebrew. Save the
+        example above as <code>quickcourse.cob</code>, compile it with
+        <code>cobc -x</code>, and run the generated executable.
+      </p>
+      <pre class="mt-4 overflow-x-auto border border-rule bg-codebg p-4 font-mono text-sm leading-6"><code># Install Homebrew if needed:
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install GnuCOBOL:
+brew install gnu-cobol
+
+# Verify the compiler:
+cobc --version
+
+# Compile the example:
+cobc -x quickcourse.cob -o quickcourse
+
+# Run it:
+./quickcourse</code></pre>
+
+    </section>
+  </main>
+</body>
+</html>
